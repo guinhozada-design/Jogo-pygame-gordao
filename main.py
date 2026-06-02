@@ -1,5 +1,6 @@
 import pygame
 import random
+import math
 from recursos.funcoes import inicializarBancoDeDados, limpar_tela, escreverDados, maior_pontuador
 
 limpar_tela()
@@ -41,6 +42,7 @@ def jogar():
     fundoMov2 = 1129
     posicaoXPersona = 0
     posicaoYPersona = 60
+    pausado = False
     movimentoXPersona  = 0
     movimentoYPersona  = 0
     velocidadeMovPersona = 5
@@ -48,6 +50,7 @@ def jogar():
     posicaoYMissel = 100
     velocidadeMissel = 2
     pontos = 0
+    pulso = 0
     pygame.mixer.Sound.play(missileSound)
     pygame.mixer.music.play(-1)
     dificuldade = 20
@@ -66,6 +69,22 @@ def jogar():
                 movimentoYPersona = 0
             elif evento.type == pygame.KEYUP and evento.key == pygame.K_DOWN:
                 movimentoYPersona = 0
+            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_SPACE:
+                pausado = not pausado
+        if pausado:
+            tela.fill(branco)
+            tela.blit(fundo, (fundoMov1, 0))
+            tela.blit(fundo, (fundoMov2, 0))
+            tela.blit(iron, (posicaoXPersona, posicaoYPersona))
+            textoPause = fonteMenu.render("PAUSE", True, preto)
+            tela.blit(textoPause, (460, 330))
+            pygame.display.update()
+            relogio.tick(60)
+            continue
+    
+        pulso += 0.05
+        raio_sol = int(40 + 10 * math.sin(pulso))
+        pygame.draw.circle(tela, (255, 220, 0), (950, 50), raio_sol)
 
         posicaoXPersona = posicaoXPersona + movimentoXPersona          
         posicaoYPersona = posicaoYPersona + movimentoYPersona            
@@ -100,8 +119,17 @@ def jogar():
         
         tela.blit(iron, (posicaoXPersona,posicaoYPersona))
         tela.blit( missel, (posicaoXMissel, posicaoYMissel) )
+        pulso += 0.05
+        raio_sol = int(40 + 10 * math.sin(pulso))
+        pygame.draw.circle(tela, (255, 220, 0), (950, 50), raio_sol)
+
+        texto = fonteMenu.render("Pontos: "+str(pontos), True, branco)
+        tela.blit(texto, (700, 15))
         texto = fonteMenu.render("Pontos: "+str(pontos), True, branco)
         tela.blit(texto, (700,15))
+        textoPausa = fonteMenu.render("Press Space to Pause Game", True, branco)
+        tela.blit(textoPausa, (10, 675))
+        
             
         pixelsPersonaX = list(range(posicaoXPersona, posicaoXPersona+116))
         pixelsPersonaY = list(range(posicaoYPersona, posicaoYPersona+51))
@@ -214,7 +242,7 @@ def start():
         quitButton = pygame.draw.rect(tela, branco, (10,60, larguraButtonQuit, alturaButtonQuit), border_radius=15)
         quitTexto = fonteMenu.render("Sair do Game", True, preto)
         tela.blit(quitTexto, (25,62))
-        texto = fonteMenu.render(f"The Best - {nome_maior} - {maior_pontos} - { dataJogada} ", True, branco)
+        texto = fonteMenu.render(f"O Melhor - {nome_maior} - {maior_pontos} - { dataJogada} ", True, branco)
         tela.blit(texto, (480,15))
         
 
