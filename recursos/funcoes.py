@@ -2,6 +2,8 @@ import os, time
 import json
 from datetime import datetime
 
+datetime.now().strftime("%H:%M:%S")
+
 def limpar_tela():
     os.system("cls")
     
