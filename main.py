@@ -51,6 +51,10 @@ def jogar():
     velocidadeMissel = 2
     pontos = 0
     pulso = 0
+    nuvemX = random.randint(0, 900)
+    nuvemY = random.randint(50, 300)
+    nuvemVX = random.choice([-2, -1, 1, 2])
+    nuvemVY = random.choice([-1, 1])
     pygame.mixer.Sound.play(missileSound)
     pygame.mixer.music.play(-1)
     dificuldade = 20
@@ -122,6 +126,26 @@ def jogar():
         pulso += 0.05
         raio_sol = int(40 + 10 * math.sin(pulso))
         pygame.draw.circle(tela, (255, 220, 0), (950, 50), raio_sol)
+        
+        nuvemX += nuvemVX
+        nuvemY += nuvemVY
+
+        
+        if nuvemX > 1050:
+            nuvemX = -100
+            nuvemY = random.randint(50, 300)
+        elif nuvemX < -100:
+            nuvemX = 1050
+            nuvemY = random.randint(50, 300)
+        if nuvemY > 350:
+            nuvemVY = -1
+        elif nuvemY < 50:
+            nuvemVY = 1
+
+        
+        pygame.draw.circle(tela, (255, 255, 255), (int(nuvemX), int(nuvemY)), 30)
+        pygame.draw.circle(tela, (255, 255, 255), (int(nuvemX) + 35, int(nuvemY) + 10), 22)
+        pygame.draw.circle(tela, (255, 255, 255), (int(nuvemX) - 35, int(nuvemY) + 10), 22)
 
         texto = fonteMenu.render("Pontos: "+str(pontos), True, branco)
         tela.blit(texto, (700, 15))
