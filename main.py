@@ -56,6 +56,8 @@ def jogar():
             if evento.type == pygame.QUIT:
                 quit()
                 movimentoXPersona = 0
+            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+                quit() 
             elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_UP:
                 movimentoYPersona = -velocidadeMovPersona
             elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_DOWN:
@@ -64,26 +66,26 @@ def jogar():
                 movimentoYPersona = 0
             elif evento.type == pygame.KEYUP and evento.key == pygame.K_DOWN:
                 movimentoYPersona = 0
-                
+
         posicaoXPersona = posicaoXPersona + movimentoXPersona          
         posicaoYPersona = posicaoYPersona + movimentoYPersona            
         if posicaoXPersona < 0 :
             posicaoXPersona = 0
-        elif posicaoXPersona > 685:
-            posicaoXPersona = 685
+        elif posicaoXPersona > 1000:
+            posicaoXPersona = 1000
         if posicaoYPersona < 0 :
             posicaoYPersona = 0
-        elif posicaoYPersona > 150:
-            posicaoYPersona = 150
+        elif posicaoYPersona > 700:
+            posicaoYPersona = 700
             
             
         posicaoXMissel = posicaoXMissel - velocidadeMissel
         if posicaoXMissel < -125:
             pygame.mixer.Sound.play(missileSound)
-            posicaoXMissel = 800
+            posicaoXMissel = 1000
             pontos = pontos + 1
             velocidadeMissel = velocidadeMissel + 1
-            posicaoYMissel = random.randint(0,200)
+            posicaoYMissel = random.randint(0,700)
                             
         tela.fill(branco)
         tela.blit(fundo, (fundoMov1,0) )
@@ -127,9 +129,11 @@ def dead():
     larguraButtonQuit = 150
     alturaButtonQuit  = 40
     while True:
-        for evento in pygame.event.get():
+        for evento in pygame.event.get():   
             if evento.type == pygame.QUIT:
                 quit()
+            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+                quit() 
             elif evento.type == pygame.MOUSEBUTTONDOWN:
                 if startButton.collidepoint(evento.pos):
                     larguraButtonStart = 140
@@ -177,6 +181,8 @@ def start():
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 quit()
+            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+                quit() 
             elif evento.type == pygame.MOUSEBUTTONDOWN:
                 if startButton.collidepoint(evento.pos):
                     larguraButtonStart = 140
