@@ -4,7 +4,7 @@ from recursos.funcoes import inicializarBancoDeDados, limpar_tela, escreverDados
 
 limpar_tela()
 inicializarBancoDeDados()
-nome_maior, maior_pontos, dataJogada = maior_pontuador()
+nome_maior, maior_pontos, dataJogada, horaJogada = maior_pontuador()
 pygame.init()
 
 while True:
