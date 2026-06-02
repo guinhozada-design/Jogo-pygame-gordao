@@ -2,6 +2,7 @@ import pygame
 import random
 import math
 from recursos.funcoes import inicializarBancoDeDados, limpar_tela, escreverDados, maior_pontuador
+from recursos.trabalho import calcular_nivel 
 
 limpar_tela()
 inicializarBancoDeDados()
@@ -149,6 +150,9 @@ def jogar():
 
         texto = fonteMenu.render("Pontos: "+str(pontos), True, branco)
         tela.blit(texto, (700, 15))
+        nivel = calcular_nivel(pontos)                                    
+        textoNivel = fonteMenu.render("Nivel: "+nivel, True, branco)      
+        tela.blit(textoNivel, (700, 35))
         texto = fonteMenu.render("Pontos: "+str(pontos), True, branco)
         tela.blit(texto, (700,15))
         textoPausa = fonteMenu.render("Press Space to Pause Game", True, branco)
