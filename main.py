@@ -38,6 +38,40 @@ explosaoSound = pygame.mixer.Sound("bases/explosao.wav")
 pygame.mixer.music.load("bases/ironsound.mp3")
 fonteMenu = pygame.font.SysFont("comicsans",18)
 
+def boasVindas():
+    while True:
+        for evento in pygame.event.get():
+            if evento.type == pygame.QUIT:
+                quit()
+            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+                quit()
+            elif evento.type == pygame.MOUSEBUTTONUP:
+                if botaoIniciar.collidepoint(evento.pos):
+                    jogar()
+
+        tela.fill(preto)
+        tela.blit(fundoStart, (0, 0))
+        textoNome = fonteMenu.render(f"Bem-vindo, {nome}!", True, branco)
+        tela.blit(textoNome, (400, 80))
+        textoMecanica1 = fonteMenu.render("Use as setas CIMA e BAIXO para mover o personagem.", True, branco)
+        textoMecanica2 = fonteMenu.render("Desvie dos misseis para sobreviver e acumular pontos.", True, branco)
+        textoMecanica3 = fonteMenu.render("Quanto mais pontos, mais rapido ficam os misseis!", True, branco)
+        tela.blit(textoMecanica1, (250, 200))
+        tela.blit(textoMecanica2, (250, 230))
+        tela.blit(textoMecanica3, (250, 260))
+
+        if nome_maior:
+            textoMelhor = fonteMenu.render(f"Melhor jogador: {nome_maior} - {maior_pontos} pontos - {dataJogada} as {horaJogada}", True, branco)
+        else:
+            textoMelhor = fonteMenu.render("Ainda nao ha pontuacoes registradas!", True, branco)
+        tela.blit(textoMelhor, (250, 350))
+        botaoIniciar = pygame.draw.rect(tela, branco, (400, 450, 200, 50), border_radius=15)
+        textoIniciar = fonteMenu.render("Iniciar Partida", True, preto)
+        tela.blit(textoIniciar, (430, 465))
+
+        pygame.display.update()
+        relogio.tick(60)
+
 def jogar():
     fundoMov1 = 0
     fundoMov2 = 1129
@@ -200,14 +234,12 @@ def dead():
 
                 
             elif evento.type == pygame.MOUSEBUTTONUP:
-                # Verifica se o clique foi dentro do retângulo
                 if startButton.collidepoint(evento.pos):
-                    #pygame.mixer.music.play(-1)
                     larguraButtonStart = 150
                     alturaButtonStart  = 40
                     jogar()
                 if quitButton.collidepoint(evento.pos):
-                    #pygame.mixer.music.play(-1)
+                    
                     larguraButtonQuit = 150
                     alturaButtonQuit  = 40
                     quit()
@@ -221,7 +253,12 @@ def dead():
         quitButton = pygame.draw.rect(tela, branco, (10,60, larguraButtonQuit, alturaButtonQuit), border_radius=15)
         quitTexto = fonteMenu.render("Sair do Game", True, preto)
         tela.blit(quitTexto, (25,62))
-
+        if nome_maior:
+            textoMelhor = fonteMenu.render(f"Melhor jogador: {nome_maior} com {maior_pontos} pontos em {dataJogada} as {horaJogada}", True, branco)
+            tela.blit(textoMelhor, (10, 650))
+        else:
+            textoMelhor = fonteMenu.render("Ainda nao ha pontuacoes registradas!", True, branco)
+            tela.blit(textoMelhor, (10, 650))
 
         pygame.display.update()
         relogio.tick(60)
@@ -277,4 +314,4 @@ def start():
         pygame.display.update()
         relogio.tick(60)
            
-start()
+boasVindas()

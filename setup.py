@@ -1,4 +1,3 @@
-# pip install cx_freeze
 import cx_Freeze
 executaveis = [ 
                cx_Freeze.Executable(
