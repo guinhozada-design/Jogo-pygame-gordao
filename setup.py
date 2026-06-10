@@ -2,18 +2,15 @@ import cx_Freeze
 executaveis = [ 
                cx_Freeze.Executable(
                    script="main.py", 
-                   icon="assets/icone.ico",
-                    target_name="IronManMarcao.exe"
+                   icon="bases/icone.ico",
+                    target_name="Gordao.exe"
                    ) ]
 cx_Freeze.setup(
-    name = "Iron Man",
+    name = "Gordao",
     options={
         "build_exe":{
-            "packages":["pygame"],
-            "include_files":["assets","recursos"]
+            "packages":["pygame", "pyttsx3", "pyttsx3.drivers", "pyttsx3.drivers.espeak", "pyttsx3.drivers.sapi5", "comtypes"],
+            "include_files":["bases","recursos", "log.dat"]
         }
     }, executables = executaveis
 )
-
-# python setup.py build
-# python setup.py bdist_msi

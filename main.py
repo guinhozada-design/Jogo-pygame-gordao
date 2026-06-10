@@ -1,8 +1,10 @@
 import pygame
+import pyttsx3 
 import random
 import math
 from recursos.funcoes import inicializarBancoDeDados, limpar_tela, escreverDados, maior_pontuador
 from recursos.trabalho import calcular_nivel 
+vozMotor = pyttsx3.init()
 
 limpar_tela()
 inicializarBancoDeDados()
@@ -25,21 +27,21 @@ tela = pygame.display.set_mode( tamanho )
 branco = (255, 255, 255)
 preto = (0, 0, 0)
 
-fundo = pygame.image.load("bases/background.jpg")
-fundoDead = pygame.image.load("bases/backgroundDead.jpg")
-fundoStart = pygame.image.load("bases/backgroundStart.jpg")
+fundo = pygame.image.load("bases/fundoJogo.png")
+fundoDead = pygame.image.load("bases/gameOver.png")
+fundoStart = pygame.image.load("bases/fundoStartTwo.png")
 
-iron = pygame.image.load("bases/IronMan.png")
+iron = pygame.image.load("bases/gordao.png")
 iron = pygame.transform.scale(iron, (116,51))
 missel = pygame.image.load("bases/missile.png")
 missel = pygame.transform.scale(missel, (125,25))
-missileSound = pygame.mixer.Sound("bases/missile.wav")
-explosaoSound = pygame.mixer.Sound("bases/explosao.wav")
+missileSound = pygame.mixer.Sound("bases/missile.mp3")
+explosaoSound = pygame.mixer.Sound("bases/explosao.mp3")
 pygame.mixer.music.load("bases/ironsound.mp3")
 fonteMenu = pygame.font.SysFont("comicsans",18)
 
 def boasVindas():
-    while True:
+     while True:
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 quit()
@@ -74,7 +76,7 @@ def boasVindas():
 
 def jogar():
     fundoMov1 = 0
-    fundoMov2 = 1129
+    fundoMov2 = 1000
     posicaoXPersona = 0
     posicaoYPersona = 60
     pausado = False
@@ -150,11 +152,11 @@ def jogar():
         tela.blit(fundo, (fundoMov2,0) )
         fundoMov1 -= 1
         fundoMov2 -= 1
-        if fundoMov1 <= -1129:
-            fundoMov1 = 1129
-        elif fundoMov2 <= -1129:
-            fundoMov2 = 1129
-        
+        if fundoMov1 <= -1000:
+            fundoMov1 = 1000
+        elif fundoMov2 <= -1000:
+            fundoMov2 = 1000
+
         
         tela.blit(iron, (posicaoXPersona,posicaoYPersona))
         tela.blit( missel, (posicaoXMissel, posicaoYMissel) )
@@ -200,7 +202,8 @@ def jogar():
         if  len( list( set(pixelsMisselY).intersection(set(pixelsPersonaY))) ) > dificuldade:
             if len( list( set(pixelsMisselX).intersection(set(pixelsPersonaX))   ) )  > dificuldade:
                 escreverDados(nome, pontos)
-                dead()
+                nome_maior, maior_pontos, dataJogada, horaJogada = maior_pontuador()
+                dead(nome_maior, maior_pontos, dataJogada, horaJogada)
                 
             else:
                 print("Ainda Vivo, mas por pouco!")
@@ -211,54 +214,32 @@ def jogar():
         pygame.display.update()
         relogio.tick(60)
 
-def dead():
-    pygame.mixer.music.stop()
-    pygame.mixer.Sound.play(explosaoSound)
+def dead(nome_maior, maior_pontos, dataJogada, horaJogada):
     larguraButtonStart = 150
-    alturaButtonStart  = 40
+    alturaButtonStart = 40
     larguraButtonQuit = 150
-    alturaButtonQuit  = 40
+    alturaButtonQuit = 40
     while True:
-        for evento in pygame.event.get():   
+        for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 quit()
             elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
-                quit() 
-            elif evento.type == pygame.MOUSEBUTTONDOWN:
-                if startButton.collidepoint(evento.pos):
-                    larguraButtonStart = 140
-                    alturaButtonStart  = 35
-                if quitButton.collidepoint(evento.pos):
-                    larguraButtonQuit = 140
-                    alturaButtonQuit  = 35
-
-                
+                quit()
             elif evento.type == pygame.MOUSEBUTTONUP:
-                if startButton.collidepoint(evento.pos):
-                    larguraButtonStart = 150
-                    alturaButtonStart  = 40
+                if botaoJogar.collidepoint(evento.pos):
                     jogar()
-                if quitButton.collidepoint(evento.pos):
-                    
-                    larguraButtonQuit = 150
-                    alturaButtonQuit  = 40
-                    quit()
-            
-        tela.fill(branco)
-        tela.blit(fundoDead, (0,0))
-        startButton = pygame.draw.rect(tela, branco, (10,10, larguraButtonStart, alturaButtonStart), border_radius=15)
-        startTexto = fonteMenu.render("Iniciar Game", True, preto)
-        tela.blit(startTexto, (25,12))
-        
-        quitButton = pygame.draw.rect(tela, branco, (10,60, larguraButtonQuit, alturaButtonQuit), border_radius=15)
-        quitTexto = fonteMenu.render("Sair do Game", True, preto)
-        tela.blit(quitTexto, (25,62))
+                if botaoMenu.collidepoint(evento.pos):
+                    start()
+
+        tela.fill(preto)
+        tela.blit(fundoDead, (0, 0))
+        botaoJogar = pygame.Rect(180, 600, 287, 53)
+        botaoMenu  = pygame.Rect(527, 600, 287, 53)
         if nome_maior:
-            textoMelhor = fonteMenu.render(f"Melhor jogador: {nome_maior} com {maior_pontos} pontos em {dataJogada} as {horaJogada}", True, branco)
-            tela.blit(textoMelhor, (10, 650))
+            textoMelhor = fonteMenu.render(f"Melhor: {nome_maior} - {maior_pontos} pts", True, branco)
         else:
-            textoMelhor = fonteMenu.render("Ainda nao ha pontuacoes registradas!", True, branco)
-            tela.blit(textoMelhor, (10, 650))
+            textoMelhor = fonteMenu.render("Ainda nao ha pontuacoes!", True, branco)
+        tela.blit(textoMelhor, (300, 510))
 
         pygame.display.update()
         relogio.tick(60)
@@ -286,14 +267,11 @@ def start():
 
                 
             elif evento.type == pygame.MOUSEBUTTONUP:
-                # Verifica se o clique foi dentro do retângulo
                 if startButton.collidepoint(evento.pos):
-                    #pygame.mixer.music.play(-1)
                     larguraButtonStart = 150
                     alturaButtonStart  = 40
                     jogar()
                 if quitButton.collidepoint(evento.pos):
-                    #pygame.mixer.music.play(-1)
                     larguraButtonQuit = 150
                     alturaButtonQuit  = 40
                     quit()

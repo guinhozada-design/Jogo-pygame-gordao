@@ -1,0 +1,5 @@
+setup.py
+Gordao.egg-info/PKG-INFO
+Gordao.egg-info/SOURCES.txt
+Gordao.egg-info/dependency_links.txt
+Gordao.egg-info/top_level.txt
